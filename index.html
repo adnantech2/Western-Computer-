@@ -176,6 +176,26 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:14px;backgro
   .lang-toggle{position:fixed!important;left:12px;bottom:86px;z-index:9999;background:rgba(7,17,36,.96);box-shadow:0 12px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
   .lang-toggle button{padding:11px 14px;font-size:13px;min-height:42px}
 }
+
+/* ONLINE BUYING CART */
+.add-cart{width:100%;margin-top:10px;border:1px solid rgba(214,178,94,.8);background:rgba(214,178,94,.14);color:#f5d98b;border-radius:14px;padding:12px;font-weight:900;cursor:pointer}
+.add-cart:hover{background:rgba(214,178,94,.25)}
+.cart-button{position:fixed;right:16px;bottom:86px;z-index:9998;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(145deg,#e7cb7d,#b08d3e);color:#0b1730;font-weight:1000;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer}
+.cart-overlay{position:fixed;inset:0;background:rgba(2,6,18,.72);z-index:10000;display:none;align-items:flex-end;justify-content:center;padding:14px}
+.cart-overlay.open{display:flex}
+.cart-box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#0b1730;color:#fff;border:1px solid rgba(214,178,94,.55);border-radius:24px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.cart-box h3{margin:0 0 6px;font-size:26px;color:#f5d98b}
+.cart-box p{color:#cbd5e1}
+.cart-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px;margin:10px 0;background:rgba(255,255,255,.05)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,178,94,.7);background:transparent;color:#f5d98b;font-weight:1000;cursor:pointer}
+.cart-total{font-size:22px;font-weight:1000;color:#f5d98b;margin:16px 0}
+.cart-box label{display:block;margin:12px 0;color:#e2e8f0;font-weight:800}
+.cart-box input,.cart-box textarea,.cart-box select{width:100%;margin-top:6px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;padding:12px;font:inherit}
+.cart-box select option{color:#111}
+.cart-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cart-close{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:14px;padding:13px;font-weight:900;cursor:pointer}
+@media(max-width:560px){.cart-button{right:12px;bottom:150px}.cart-actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -307,6 +327,26 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:14px;backgro
 </main>
 
 <a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/919792488300?text=Hello%20Western%20Computer%2C%20I%20want%20to%20ask%20about%20a%20laptop%20or%20repair.">💬 WhatsApp us</a>
+
+<button class="cart-button" id="wcCartButton" type="button">🛒 Cart · ₹0</button>
+<div class="cart-overlay" id="wcCartOverlay" aria-hidden="true">
+  <div class="cart-box" role="dialog" aria-label="Shopping cart">
+    <h3>Your cart</h3>
+    <p>Add parts and accessories, then send your order on WhatsApp. Shop will confirm stock, final price and payment.</p>
+    <div id="wcCartItems"></div>
+    <div class="cart-total" id="wcCartTotal">Total: ₹0</div>
+    <label>Your name<input id="wcCustomerName" placeholder="Enter your name"></label>
+    <label>Mobile number<input id="wcCustomerPhone" inputmode="tel" placeholder="Enter mobile number"></label>
+    <label>Delivery option
+      <select id="wcDeliveryOption"><option>Shop pickup</option><option>Home delivery</option></select>
+    </label>
+    <label>Address / note<textarea id="wcCustomerAddress" rows="3" placeholder="Write address for home delivery, or any note"></textarea></label>
+    <div class="cart-actions">
+      <button class="cart-close" id="wcCartClose" type="button">Continue shopping</button>
+      <button class="btn green" id="wcCartOrder" type="button">💬 Order on WhatsApp</button>
+    </div>
+  </div>
+</div>
 <footer><div class="wrap foot">
 <div><b>Western Computer</b><br>Components &amp; Service, Dumariyaganj</div>
 <div>Owner: Faisal Khan<br><a href="tel:+919792488300"><span class="phone">+91 97924 88300</span></a></div>
@@ -337,7 +377,7 @@ document.getElementById('enquiry').addEventListener('submit',function(e){
 
 <script>
 (function(){
-  var hi={"Shop": "दुकान", "Services": "सेवाएँ", "Shop Photos": "दुकान की फ़ोटो", "Reviews": "रिव्यू", "Contact": "संपर्क", "Components & Service": "कंपोनेंट्स और सर्विस", "✦ Dumariyaganj's premium laptop destination · Opp. BSNL Exchange": "✦ डुमरियागंज की प्रीमियम लैपटॉप दुकान · BSNL एक्सचेंज के सामने", "Not just a shop.": "सिर्फ़ दुकान नहीं।", "An experience.": "एक शानदार अनुभव।", "Western Computer sells laptops and laptop parts, and helps you keep your machine fast with expert repair, software installation and hardware upgrades.": "वेस्टर्न कंप्यूटर में लैपटॉप और लैपटॉप पार्ट्स मिलते हैं, साथ ही एक्सपर्ट रिपेयर, सॉफ़्टवेयर इंस्टॉलेशन और हार्डवेयर अपग्रेड से आपका लैपटॉप तेज़ रहता है।", "✦ Explore the collection": "✦ लैपटॉप देखें", "💬 WhatsApp the shop": "💬 दुकान को WhatsApp करें", "✓ Laptop repair": "✓ लैपटॉप रिपेयर", "✓ Software installation": "✓ सॉफ़्टवेयर इंस्टॉलेशन", "✓ RAM & SSD upgrades": "✓ RAM और SSD अपग्रेड", "💻 Laptops ₹10,000 – ₹40,000*": "💻 लैपटॉप ₹10,000 – ₹40,000*", "✓ Genuine parts": "✓ असली पार्ट्स", "🕙 Open daily 10 AM – 9 PM": "🕙 रोज़ खुला सुबह 10 – रात 9", "⭐ 4.1 rated · 18 ratings": "⭐ 4.1 रेटिंग · 18 रेटिंग", "Old laptop running slow?": "पुराना लैपटॉप धीमा चल रहा है?", "Ask us about SSD & RAM upgrades — fitting available at the shop.": "SSD और RAM अपग्रेड के बारे में पूछें — दुकान पर फिटिंग उपलब्ध है।", "Ask on WhatsApp": "WhatsApp पर पूछें", "Our services": "हमारी सेवाएँ", "Bring your laptop in, or message us first on WhatsApp and tell us the problem.": "अपना लैपटॉप दुकान पर लाएँ, या पहले WhatsApp पर समस्या बताएँ।", "Laptop Repair": "लैपटॉप रिपेयर", "Software Installation": "सॉफ़्टवेयर इंस्टॉलेशन", "Hardware Upgrades": "हार्डवेयर अपग्रेड", "Shop laptops & parts": "लैपटॉप और पार्ट्स खरीदें", "All": "सभी", "Laptops": "लैपटॉप", "Parts": "पार्ट्स", "Accessories": "एक्सेसरीज़", "Student Laptops": "स्टूडेंट लैपटॉप", "Performance Laptops": "परफॉर्मेंस लैपटॉप", "SSD Upgrades": "SSD अपग्रेड", "RAM Upgrades": "RAM अपग्रेड", "Batteries & Chargers": "बैटरी और चार्जर", "Ask Price": "दाम पूछें", "Ask for latest price": "नया दाम पूछें", "With fitting available": "फिटिंग उपलब्ध है", "Ask for your model": "अपने मॉडल के लिए पूछें", "Visit the shop": "दुकान पर आएँ", "Featured laptops": "खास लैपटॉप", "HP Laptop": "HP लैपटॉप", "Dell Laptop": "Dell लैपटॉप", "Lenovo Laptop": "Lenovo लैपटॉप", "Acer Laptop": "Acer लैपटॉप", "Parts & accessories": "पार्ट्स और एक्सेसरीज़", "Laptop RAM 8GB": "लैपटॉप RAM 8GB", "SSD Drive 256GB": "SSD ड्राइव 256GB", "Wired Mouse": "वायर्ड माउस", "Wired Keyboard": "वायर्ड कीबोर्ड", "HDMI Cable": "HDMI केबल", "Laptop Charger": "लैपटॉप चार्जर", "Inside Western Computer": "वेस्टर्न कंप्यूटर के अंदर", "Find us easily": "हमें आसानी से खोजें", "Common questions": "आम सवाल", "Customer reviews": "ग्राहक रिव्यू", "Owner & contact": "मालिक और संपर्क", "Send an enquiry": "पूछताछ भेजें", "Call now": "अभी कॉल करें", "Get directions": "रास्ता देखें", "💬 WhatsApp us": "💬 WhatsApp करें", "💬 Send on WhatsApp": "💬 WhatsApp पर भेजें", "Your name": "आपका नाम", "I need help with": "मुझे मदद चाहिए", "Message": "संदेश", "Buying a laptop": "लैपटॉप खरीदना है", "Laptop parts": "लैपटॉप पार्ट्स", "Laptop repair": "लैपटॉप रिपेयर", "Software installation": "सॉफ़्टवेयर इंस्टॉलेशन", "Hardware upgrade": "हार्डवेयर अपग्रेड", "Owner, Western Computer": "मालिक, वेस्टर्न कंप्यूटर", "Open Monday to Sunday, 10 AM – 9 PM": "सोमवार से रविवार, सुबह 10 – रात 9 खुला"};
+  var hi={"Shop": "दुकान", "Services": "सेवाएँ", "Shop Photos": "दुकान की फ़ोटो", "Reviews": "रिव्यू", "Contact": "संपर्क", "Components & Service": "कंपोनेंट्स और सर्विस", "✦ Dumariyaganj's premium laptop destination · Opp. BSNL Exchange": "✦ डुमरियागंज की प्रीमियम लैपटॉप दुकान · BSNL एक्सचेंज के सामने", "Not just a shop.": "सिर्फ़ दुकान नहीं।", "An experience.": "एक शानदार अनुभव।", "Western Computer sells laptops and laptop parts, and helps you keep your machine fast with expert repair, software installation and hardware upgrades.": "वेस्टर्न कंप्यूटर में लैपटॉप और लैपटॉप पार्ट्स मिलते हैं, साथ ही एक्सपर्ट रिपेयर, सॉफ़्टवेयर इंस्टॉलेशन और हार्डवेयर अपग्रेड से आपका लैपटॉप तेज़ रहता है।", "✦ Explore the collection": "✦ लैपटॉप देखें", "💬 WhatsApp the shop": "💬 दुकान को WhatsApp करें", "✓ Laptop repair": "✓ लैपटॉप रिपेयर", "✓ Software installation": "✓ सॉफ़्टवेयर इंस्टॉलेशन", "✓ RAM & SSD upgrades": "✓ RAM और SSD अपग्रेड", "💻 Laptops ₹10,000 – ₹40,000*": "💻 लैपटॉप ₹10,000 – ₹40,000*", "✓ Genuine parts": "✓ असली पार्ट्स", "🕙 Open daily 10 AM – 9 PM": "🕙 रोज़ खुला सुबह 10 – रात 9", "⭐ 4.1 rated · 18 ratings": "⭐ 4.1 रेटिंग · 18 रेटिंग", "Old laptop running slow?": "पुराना लैपटॉप धीमा चल रहा है?", "Ask us about SSD & RAM upgrades — fitting available at the shop.": "SSD और RAM अपग्रेड के बारे में पूछें — दुकान पर फिटिंग उपलब्ध है।", "Ask on WhatsApp": "WhatsApp पर पूछें", "Our services": "हमारी सेवाएँ", "Bring your laptop in, or message us first on WhatsApp and tell us the problem.": "अपना लैपटॉप दुकान पर लाएँ, या पहले WhatsApp पर समस्या बताएँ।", "Laptop Repair": "लैपटॉप रिपेयर", "Software Installation": "सॉफ़्टवेयर इंस्टॉलेशन", "Hardware Upgrades": "हार्डवेयर अपग्रेड", "Shop laptops & parts": "लैपटॉप और पार्ट्स खरीदें", "All": "सभी", "Laptops": "लैपटॉप", "Parts": "पार्ट्स", "Accessories": "एक्सेसरीज़", "Student Laptops": "स्टूडेंट लैपटॉप", "Performance Laptops": "परफॉर्मेंस लैपटॉप", "SSD Upgrades": "SSD अपग्रेड", "RAM Upgrades": "RAM अपग्रेड", "Batteries & Chargers": "बैटरी और चार्जर", "Ask Price": "दाम पूछें", "Ask for latest price": "नया दाम पूछें", "With fitting available": "फिटिंग उपलब्ध है", "Ask for your model": "अपने मॉडल के लिए पूछें", "Visit the shop": "दुकान पर आएँ", "Featured laptops": "खास लैपटॉप", "HP Laptop": "HP लैपटॉप", "Dell Laptop": "Dell लैपटॉप", "Lenovo Laptop": "Lenovo लैपटॉप", "Acer Laptop": "Acer लैपटॉप", "Parts & accessories": "पार्ट्स और एक्सेसरीज़", "Laptop RAM 8GB": "लैपटॉप RAM 8GB", "SSD Drive 256GB": "SSD ड्राइव 256GB", "Wired Mouse": "वायर्ड माउस", "Wired Keyboard": "वायर्ड कीबोर्ड", "HDMI Cable": "HDMI केबल", "Laptop Charger": "लैपटॉप चार्जर", "Inside Western Computer": "वेस्टर्न कंप्यूटर के अंदर", "Find us easily": "हमें आसानी से खोजें", "Common questions": "आम सवाल", "Customer reviews": "ग्राहक रिव्यू", "Owner & contact": "मालिक और संपर्क", "Send an enquiry": "पूछताछ भेजें", "Call now": "अभी कॉल करें", "Get directions": "रास्ता देखें", "💬 WhatsApp us": "💬 WhatsApp करें", "💬 Send on WhatsApp": "💬 WhatsApp पर भेजें", "Your name": "आपका नाम", "I need help with": "मुझे मदद चाहिए", "Message": "संदेश", "Buying a laptop": "लैपटॉप खरीदना है", "Laptop parts": "लैपटॉप पार्ट्स", "Laptop repair": "लैपटॉप रिपेयर", "Software installation": "सॉफ़्टवेयर इंस्टॉलेशन", "Hardware upgrade": "हार्डवेयर अपग्रेड", "Owner, Western Computer": "मालिक, वेस्टर्न कंप्यूटर", "Your cart": "आपकी कार्ट", "Continue shopping": "खरीदारी जारी रखें", "💬 Order on WhatsApp": "💬 WhatsApp पर ऑर्डर करें", "Open Monday to Sunday, 10 AM – 9 PM": "सोमवार से रविवार, सुबह 10 – रात 9 खुला"};
   var originals=new Map();
   function collect(){
     var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -362,6 +402,68 @@ document.getElementById('enquiry').addEventListener('submit',function(e){
   });
   var saved='en'; try{saved=localStorage.getItem('wc-lang')||'en';}catch(e){}
   if(saved==='hi') setLang('hi');
+})();
+</script>
+
+<script>
+(function(){
+  var cart={};
+  function money(n){return '₹'+n.toLocaleString('en-IN');}
+  function total(){return Object.values(cart).reduce(function(sum,item){return sum+item.price*item.qty;},0);}
+  function count(){return Object.values(cart).reduce(function(sum,item){return sum+item.qty;},0);}
+  function render(){
+    document.getElementById('wcCartButton').textContent='🛒 Cart ('+count()+') · '+money(total());
+    var box=document.getElementById('wcCartItems');
+    var items=Object.values(cart);
+    if(!items.length){box.innerHTML='<p>Your cart is empty. Add SSD, mouse, keyboard, HDMI cable or charger.</p>';}
+    else{
+      box.innerHTML=items.map(function(item){
+        return '<div class="cart-item"><div><b>'+item.name+'</b><br><span>'+money(item.price)+' × '+item.qty+' = '+money(item.price*item.qty)+'</span></div><div class="qty"><button type="button" data-dec="'+item.name+'">−</button><b>'+item.qty+'</b><button type="button" data-inc="'+item.name+'">+</button></div></div>';
+      }).join('');
+    }
+    document.getElementById('wcCartTotal').textContent='Total: '+money(total())+'*';
+    box.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){cart[b.dataset.inc].qty++;render();};});
+    box.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var n=b.dataset.dec;cart[n].qty--;if(cart[n].qty<=0)delete cart[n];render();};});
+  }
+  document.querySelectorAll('#parts .product-photo').forEach(function(card){
+    var title=card.querySelector('h3');
+    var priceEl=card.querySelector('.price');
+    if(!title||!priceEl)return;
+    var match=priceEl.textContent.replace(/,/g,'').match(/₹\s*(\d+)/);
+    if(!match)return;
+    var name=title.textContent.trim();
+    var price=parseInt(match[1],10);
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='add-cart';btn.textContent='🛒 Add to Cart · '+money(price);
+    btn.onclick=function(){
+      if(!cart[name])cart[name]={name:name,price:price,qty:0};
+      cart[name].qty++;render();
+      btn.textContent='✓ Added to Cart';
+      setTimeout(function(){btn.textContent='🛒 Add to Cart · '+money(price);},1200);
+    };
+    priceEl.insertAdjacentElement('afterend',btn);
+  });
+  var overlay=document.getElementById('wcCartOverlay');
+  document.getElementById('wcCartButton').onclick=function(){render();overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');};
+  document.getElementById('wcCartClose').onclick=function(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');};
+  overlay.addEventListener('click',function(e){if(e.target===overlay){overlay.classList.remove('open');}});
+  document.getElementById('wcCartOrder').onclick=function(){
+    var items=Object.values(cart);
+    if(!items.length){alert('Please add at least one product to cart.');return;}
+    var name=document.getElementById('wcCustomerName').value.trim();
+    var phone=document.getElementById('wcCustomerPhone').value.trim();
+    var delivery=document.getElementById('wcDeliveryOption').value;
+    var address=document.getElementById('wcCustomerAddress').value.trim();
+    var lines=['Hello Western Computer, I want to order online:',''];
+    items.forEach(function(item,i){lines.push((i+1)+'. '+item.name+' × '+item.qty+' = '+money(item.price*item.qty));});
+    lines.push('','Total: '+money(total())+'*','*Please confirm stock and final price.');
+    if(name)lines.push('Name: '+name);
+    if(phone)lines.push('Mobile: '+phone);
+    lines.push('Delivery option: '+delivery);
+    if(address)lines.push('Address/note: '+address);
+    window.open('https://wa.me/919792488300?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  };
+  render();
 })();
 </script>
 </body>
