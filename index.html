@@ -170,6 +170,12 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:14px;backgro
   .lang-toggle{order:3;margin-left:auto}
   .nav .btn{order:2}
 }
+
+/* MOBILE LANGUAGE BUTTONS ALWAYS VISIBLE */
+@media(max-width:760px){
+  .lang-toggle{position:fixed!important;left:12px;bottom:86px;z-index:9999;background:rgba(7,17,36,.96);box-shadow:0 12px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+  .lang-toggle button{padding:11px 14px;font-size:13px;min-height:42px}
+}
 </style>
 </head>
 <body>
