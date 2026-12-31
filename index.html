@@ -160,6 +160,16 @@ h2::after{content:"";display:block;width:72px;height:2px;margin-top:14px;backgro
 .lang-toggle button{border:0;background:transparent;color:#f5d98b;padding:9px 13px;font-weight:900;cursor:pointer;font-size:13px}
 .lang-toggle button.on{background:linear-gradient(145deg,#e7cb7d,#b08d3e);color:#0b1730}
 @media(max-width:640px){.lang-toggle button{padding:8px 9px;font-size:12px}}
+
+/* LANGUAGE TOGGLE MOBILE FIX */
+.lang-toggle{flex:0 0 auto;position:relative;z-index:30}
+.lang-toggle button{min-height:38px}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;padding:10px 0;row-gap:8px}
+  .logo{margin-right:auto}
+  .lang-toggle{order:3;margin-left:auto}
+  .nav .btn{order:2}
+}
 </style>
 </head>
 <body>
